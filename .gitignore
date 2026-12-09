@@ -1,0 +1,4 @@
+.env
+/virenv
+/.vscode
+/__pycache__
