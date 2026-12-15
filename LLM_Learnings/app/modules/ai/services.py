@@ -21,7 +21,8 @@ class AI_CHAT_Services:
             model=settings.LLM_MODEL,
             input=user,
             generation_config={
-                'thinking_level': 'low'
+                'thinking_level': user_input.thinking_level,
+                'max_output_tokens': settings.MAX_TOKEN_OUTPUT
             },
         )
 

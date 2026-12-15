@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     SUMMARY: str = ""
     GEMINI_API: str = ""
     LLM_MODEL: str = ""
+    MAX_TOKEN_OUTPUT: int = 500
     DEBUG: bool = True
 
 
