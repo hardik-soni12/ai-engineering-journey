@@ -14,11 +14,16 @@ class AI_CHAT_Services:
         self.db = db
         
     def chat(self, user_input: ChatREQ, client: genai.Client) -> ChatRES:
-        user = context_manager(user_input=user_input.prompt)
-        print('*'*10+'context'+'*'*10)
-        print('\n',user)
+        if settings.CONTEXT_MANAGER:
+            print(f'Context manager turned on!')
+            user = context_manager(user_input=user_input.prompt)
+            print('*'*10+'context'+'*'*10)
+            print('\n',user)
+        else:
+            user = user_input.prompt
         response = client.interactions.create(
             model=settings.LLM_MODEL,
+            system_instruction=settings.SYSTEM_INSTRUCTIONS,
             input=user,
             generation_config={
                 'thinking_level': user_input.thinking_level,

@@ -1,4 +1,5 @@
 from .database import tempDB
+from .config import settings
 
 def context_manager(user_input: str) -> str:
     ttl_data: str = ''
